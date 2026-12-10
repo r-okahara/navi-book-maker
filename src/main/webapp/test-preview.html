@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ナビゲーションブック-データ一覧（プレビュー用）</title>
+  <!-- フォルダ階層に合わせてパスを調整してください -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="top-wrapper">
+    <!-- 共通ヘッダー -->
+    <header class="top-header">
+      <div class="top-logo">
+        <span class="logo-icon">📘</span>
+        <span class="logo-main">Navi Book</span>
+        <span class="logo-sub">ナビゲーションブック</span>
+      </div>
+      <a href="#" class="logout-link">ログアウト</a>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="list-main">
+      <div class="list-card">
+        <h1 class="list-title">データ一覧</h1>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>氏名</th>
+              <th>操作</th>
+              <th>最終更新日時</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- ダミーデータ1行目 -->
+            <tr>
+              <td>001</td>
+              <td>苗字 名前</td>
+              <td class="action-cell">
+                <a href="#" class="action-btn btn-edit">編集</a>
+                <a href="#" class="action-btn btn-delete" onclick="return confirm('本当に削除しますか？');">削除</a>
+                <a href="#" class="action-btn btn-export">出力</a>
+              </td>
+              <td>2026/11/27 14:51</td>
+            </tr>
+            <!-- ダミーデータ2行目（複数行の見た目確認用） -->
+            <tr>
+              <td>002</td>
+              <td>山田 太郎</td>
+              <td class="action-cell">
+                <a href="#" class="action-btn btn-edit">編集</a>
+                <a href="#" class="action-btn btn-delete" onclick="return confirm('本当に削除しますか？');">削除</a>
+                <a href="#" class="action-btn btn-export">出力</a>
+              </td>
+              <td>2026/12/01 09:15</td>
+            </tr>
+            <!-- ダミーデータ3行目 -->
+            <tr>
+              <td>003</td>
+              <td>佐藤 花子</td>
+              <td class="action-cell">
+                <a href="#" class="action-btn btn-edit">編集</a>
+                <a href="#" class="action-btn btn-delete" onclick="return confirm('本当に削除しますか？');">削除</a>
+                <a href="#" class="action-btn btn-export">出力</a>
+              </td>
+              <td>2026/12/04 15:30</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- TOPへ戻るボタン -->
+        <div class="list-footer">
+          <a href="#" class="btn-back">TOPへ戻る</a>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

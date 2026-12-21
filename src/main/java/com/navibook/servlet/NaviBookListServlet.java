@@ -17,32 +17,32 @@ import com.navibook.model.NaviBook;
 
 @WebServlet("/list")
 public class NaviBookListServlet extends HttpServlet {
-    private static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;
 
-    @Override
-    protected void doGet(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
+	@Override
+	protected void doGet(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
 
-        // 1. セッションチェック（未ログインならログイン画面へリダイレクト）
-        HttpSession session = request.getSession(false);
-        if (session == null || session.getAttribute("loginStaff") == null) {
-            response.sendRedirect(request.getContextPath() + "/login");
-            return;
-        }
+		// 1. セッションチェック（未ログインならログイン画面へリダイレクト）
+		HttpSession session = request.getSession(false);
+		if (session == null || session.getAttribute("loginStaff") == null) {
+			response.sendRedirect(request.getContextPath() + "/login");
+			return;
+		}
 
-        // 2. DBからデータを全件取得してリクエストスコープにセット
-        NaviBookDAO dao = new NaviBookDAO();
-        try {
-            List<NaviBook> naviBookList = dao.findAll();
-            request.setAttribute("naviBookList", naviBookList);
+		// 2. DBからデータを全件取得してリクエストスコープにセット
+		NaviBookDAO dao = new NaviBookDAO();
+		try {
+			List<NaviBook> naviBookList = dao.findAll();
+			request.setAttribute("naviBookList", naviBookList);
 
-            // 3. 一覧画面（list.jsp）へフォワード
-            RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/jsp/list.jsp");
-            dispatcher.forward(request, response);
+			// 3. 一覧画面（list.jsp）へフォワード
+			RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/jsp/list.jsp");
+			dispatcher.forward(request, response);
 
-        } catch (SQLException e) {
-            e.printStackTrace();
-            throw new ServletException("データベースの取得処理中にエラーが発生しました。", e);
-        }
-    }
+		} catch (SQLException e) {
+			e.printStackTrace();
+			throw new ServletException("データベースの取得処理中にエラーが発生しました。", e);
+		}
+	}
 }

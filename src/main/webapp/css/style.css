@@ -23,15 +23,47 @@ body {
   min-height: 100vh;
 }
 
+/* カード型共通ヘッダー */
 .top-header {
+  width: calc(100% - 40px); /* 左右20pxずつの余白（list/form/previewと一致） */
+  max-width: 900px;         /* デフォルトは一覧画面幅 */
+  margin: 24px auto 0;
+  background-color: #ffffff;
+  border-radius: 18px;      /* 白カードと統一感のある角丸 */
+  box-shadow: 0 8px 25px rgba(31, 78, 95, 0.06);
+  box-sizing: border-box;
+}
+
+/* 画面ごとの白カード幅にピタッと合わせるクラス */
+.top-header.header-top {
+  width: 90%;
+  max-width: 540px;
+}
+
+.top-header.header-complete {
+  width: 90%;
+  max-width: 500px;
+}
+
+.top-header.header-list {
+  max-width: 900px;
+}
+
+.top-header.header-form {
+  max-width: 1040px;
+}
+
+.top-header.header-preview {
+  max-width: 1120px;
+}
+
+.header-inner {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 14px 32px;
-  background-color: #ffffff;
-  border-bottom: 2px dashed #c8ede6;
-  box-shadow: 0 2px 10px rgba(31, 78, 95, 0.05);
+  padding: 14px 28px;
 }
+
 
 .top-logo {
   display: flex;
@@ -44,8 +76,8 @@ body {
 }
 
 .top-logo .logo-main {
-  font-size: 20px;
-  font-weight: 700;
+  font-size: 24px;
+  font-weight: 500;
   color: #20b2aa;
 }
 
@@ -57,8 +89,9 @@ body {
 .logout-link {
   color: #1f4e5f;
   text-decoration: none;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
   padding: 6px 14px;
   border: 1.5px solid #20b2aa;
   border-radius: 20px;
@@ -96,7 +129,7 @@ body {
 
 .app-header .logo-main {
   font-size: 22px;
-  font-weight: 700;
+  font-weight: 500;
   color: #20b2aa;
   letter-spacing: 0.04em;
 }
@@ -157,8 +190,9 @@ body {
   color: white;
   border: none;
   border-radius: 8px;
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -171,28 +205,30 @@ body {
 /* ============================================================
    3. TOP画面（top.jsp）
    ============================================================ */
-.top-main {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 28px;
-}
+   .top-main {
+     flex: 1;
+     display: flex;
+     flex-direction: column;
+     justify-content: flex-start;
+     align-items: center;
+     padding: 40px 20px;
+     gap: 28px;
+   }
 
-.top-card {
-  background-color: #ffffff;
-  width: 90%;
-  max-width: 540px;
-  padding: 48px 40px;
-  border-radius: 20px;
-  box-shadow: 0 12px 35px rgba(31, 78, 95, 0.08);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
-  box-sizing: border-box;
-}
+   .top-card {
+     background-color: #ffffff;
+     width: 90%;
+     max-width: 540px;
+     min-height: 440px; /* PC画面でも寂しくならないよう縦に伸ばす */
+     padding: 48px 40px 28px;
+     border-radius: 20px;
+     box-shadow: 0 12px 35px rgba(31, 78, 95, 0.08);
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     gap: 42px; /* ボタン同士の上下間隔を広げる */
+     box-sizing: border-box;
+   }
 
 .top-welcome {
   margin: 0 0 8px;
@@ -202,20 +238,22 @@ body {
 }
 
 .menu-btn {
-  display: inline-block;
-  width: 100%;
-  max-width: 340px;
-  padding: 22px 0;
-  font-size: 18px;
-  font-weight: 600;
-  color: #ffffff;
-  background: linear-gradient(135deg, #00ced1, #20b2aa);
-  text-decoration: none;
-  border-radius: 12px;
-  text-align: center;
-  box-shadow: 0 6px 20px rgba(0, 206, 209, 0.25);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: inline-block;
+    width: 100%;
+    max-width: 240px;
+    padding: 15px 14px 15px 0;
+    font-size: 23px;
+    font-weight: 500;
+    color: #ffffff;
+    background: linear-gradient(135deg, #00ced1, #20b2aa);
+    text-decoration: none;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0, 206, 209, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    letter-spacing: 0.08em;
 }
+
 
 .menu-btn:hover {
   transform: translateY(-2px);
@@ -245,10 +283,28 @@ body {
 
 .list-title {
   margin: 0 0 24px;
-  font-size: 20px;
-  font-weight: 700;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   color: #1f4e5f;
   text-align: center;
+}
+
+/* テーブルが画面幅を超えたときだけ横スクロールできるようにする箱 */
+.table-scroll-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  margin-bottom: 32px;
+}
+
+.table-scroll-wrapper .data-table {
+  margin-bottom: 0;
+}
+
+/* 狭い画面でも見出し・ボタン・日時が不自然に縦折り返ししないようにする */
+.data-table th,
+.data-table td {
+  white-space: nowrap;
 }
 
 .data-table {
@@ -262,7 +318,7 @@ body {
 .data-table th {
   background-color: #e6f7f4;
   color: #1f4e5f;
-  font-weight: 600;
+  font-weight: 500;
   padding: 14px 12px;
   text-align: center;
   border-bottom: 2px solid #20b2aa;
@@ -293,16 +349,35 @@ body {
   background-color: #d4f0eb;
 }
 
+/* 矢印をボタン風のバッジにして視認性と押しやすさをアップ */
 .sort-icon {
-  display: inline-block;
-  margin-left: 4px;
-  font-size: 12px;
-  color: #5a7d8a;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 24px;
+  height: 24px;
+  margin-left: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1f4e5f;
+  background-color: #ffffff;
+  border: 1.5px solid #20b2aa;
+  border-radius: 6px;
+  vertical-align: middle;
+  transition: all 0.2s ease;
 }
 
+/* 見出しにマウスを乗せたとき */
+.sortable-th:hover .sort-icon {
+  background-color: #20b2aa;
+  color: #ffffff;
+}
+
+/* 現在ソート中の列（▲ / ▼）は塗りつぶして強調 */
 .sortable-th.is-sorted .sort-icon {
-  color: #20b2aa;
-  font-weight: 700;
+  background-color: #20b2aa;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(32, 178, 170, 0.3);
 }
 
 .action-cell {
@@ -314,8 +389,9 @@ body {
 .action-btn {
   display: inline-block;
   padding: 7px 16px;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   text-decoration: none;
   border-radius: 8px;
   transition: opacity 0.2s ease, transform 0.1s ease;
@@ -359,8 +435,9 @@ button.action-btn {
 .btn-back {
   display: inline-block;
   padding: 12px 40px;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
   color: #1f4e5f;
   background-color: #ffffff;
   border: 2px solid #20b2aa;
@@ -409,8 +486,8 @@ button.action-btn {
 .delete-modal-title {
   margin: 0 0 16px;
   padding-bottom: 12px;
-  font-size: 18px;
-  font-weight: 700;
+  font-size: 20px;
+  font-weight: 500;
   color: #1f4e5f;
   border-bottom: 2px dashed #c8ede6;
 }
@@ -438,8 +515,9 @@ button.action-btn {
   display: inline-block;
   min-width: 110px;
   padding: 10px 20px;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
   border-radius: 10px;
   text-decoration: none;
   cursor: pointer;
@@ -465,27 +543,113 @@ button.action-btn {
   border: 2px solid #ff6b6b;
 }
 
+
+/*検索バー（データ一覧画面）*/
+.search-bar-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
+
+.search-box {
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+  max-width: 320px;
+  background-color: #ffffff;
+  border: 2px solid #c8ede6;
+  border-radius: 12px;
+  padding: 6px 12px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-box:focus-within {
+  border-color: #20b2aa;
+  box-shadow: 0 0 0 3px rgba(32, 178, 170, 0.15);
+}
+
+.search-icon {
+  font-size: 15px;
+  margin-right: 8px;
+  color: #6b8e9b;
+  user-select: none;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  font-family: inherit;
+  color: #1f4e5f;
+  background: transparent;
+}
+
+.search-input::placeholder {
+  color: #9bb5be;
+  font-size: 14px;
+}
+
+.search-clear-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 24px;
+  height: 24px;
+  margin-left: 6px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: #e6f7f4;
+  color: #5a7d8a;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  opacity: 0.45;
+  transition: all 0.2s ease;
+}
+
+.search-clear-btn.is-active {
+  opacity: 1;
+  background-color: #d4f0eb;
+  color: #1f4e5f;
+}
+
+.search-clear-btn.is-active:hover {
+  background-color: #20b2aa;
+  color: #ffffff;
+}
+
+
 /* ============================================================
    5. 完了画面（deleteComplete.jsp / saveComplete.jsp）
    ============================================================ */
-.complete-main {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 40px 20px;
-}
+   .complete-main {
+     flex: 1;
+     display: flex;
+     flex-direction: column;   /* ← 縦並びにする */
+     justify-content: flex-start; /* ← 上寄せにする（元々の align-items の役割） */
+     align-items: center;      /* ← 左右中央揃えにする（元々の justify-content の役割） */
+     padding: 40px 20px;
+   }
 
-.complete-card {
-  background-color: #ffffff;
-  width: 90%;
-  max-width: 500px;
-  padding: 48px 40px;
-  border-radius: 20px;
-  box-shadow: 0 12px 35px rgba(31, 78, 95, 0.08);
-  text-align: center;
-  box-sizing: border-box;
-}
+   .complete-card {
+     background-color: #ffffff;
+     width: 90%;
+     max-width: 500px;
+/*     min-height: 440px;  TOP画面と高さを揃える */
+/*     padding: 56px 40px 28px;*/
+     padding: 56px 40px;
+     border-radius: 20px;
+     box-shadow: 0 12px 35px rgba(31, 78, 95, 0.08);
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     text-align: center;
+     box-sizing: border-box;
+   }
 
 .complete-icon {
   display: inline-flex;
@@ -503,8 +667,9 @@ button.action-btn {
 
 .complete-message {
   margin: 0 0 36px;
-  font-size: 20px;
-  font-weight: 700;
+  font-size: 23px;
+  letter-spacing: 0.06em;
+  font-weight: 500;
   color: #1f4e5f;
 }
 
@@ -519,8 +684,9 @@ button.action-btn {
   display: inline-block;
   min-width: 150px;
   padding: 13px 24px;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
   border-radius: 10px;
   text-decoration: none;
   transition: all 0.2s ease;
@@ -570,8 +736,9 @@ button.action-btn {
 
 .form-page-title {
   margin: 0 0 24px;
-  font-size: 22px;
-  font-weight: 700;
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
   color: #1f4e5f;
   text-align: center;
 }
@@ -588,8 +755,8 @@ button.action-btn {
 .form-section-heading {
   margin: 0 0 24px;
   padding: 10px 16px;
-  font-size: 18px;
-  font-weight: 700;
+  font-size: 19px;
+  font-weight: 500;
   color: #1f4e5f;
   background-color: #e6f7f4;
   border-left: 6px solid #20b2aa;
@@ -631,8 +798,8 @@ button.action-btn {
 
 .nb-label {
   display: block;
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 16px;
+  font-weight: 500;
   color: #1f4e5f;
 }
 
@@ -642,16 +809,16 @@ button.action-btn {
 
 .nb-sub-label {
   display: block;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 500;
   color: #5a7d8a;
   margin-top: 2px;
 }
 
 .nb-diamond-label {
   display: block;
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 500;
   color: #1f4e5f;
   margin-bottom: 6px;
 }
@@ -749,6 +916,10 @@ button.action-btn {
   margin-bottom: 6px;
 }
 
+.memo-label-narrow {
+  display: none;
+}
+
 .memo-textarea {
   width: 100%;
   flex: 1;
@@ -818,8 +989,9 @@ button.action-btn {
   align-items: center;
   min-width: 160px;
   padding: 14px 32px;
-  font-size: 16px;
-  font-weight: 700;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   font-family: inherit;
   border-radius: 12px;
   text-decoration: none;
@@ -855,13 +1027,39 @@ button.action-btn {
   box-shadow: 0 10px 25px rgba(0, 206, 209, 0.38);
 }
 
-@media (max-width: 768px) {
-  .form-split-grid,
-  .sheet-pair-row {
-    flex-direction: column;
-    gap: 12px;
-  }
+/*    入力補助（文章校正・助詞チェック機能）用スタイル */
+.proofread-container {
+  position: relative;
+  margin-bottom: 12px;
 }
+
+.proofread-warning-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 8px 12px;
+  background-color: #fff9db; /* 優しい警告の薄い黄色 */
+  border-left: 4px solid #fcc419; /* アクセントの黄色 */
+  border-radius: 4px;
+  font-size: 0.85rem;
+  color: #2b2b2b;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  animation: proofreadFadeIn 0.2s ease-out;
+}
+
+.proofread-msg-item {
+  display: flex;
+  align-items: flex-start;
+  line-height: 1.4;
+}
+
+@keyframes proofreadFadeIn {
+  from { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
 
 /* ============================================================
    7. 出力・プレビュー画面（preview.jsp）
@@ -1009,8 +1207,9 @@ button.action-btn {
   align-items: center;
   width: 100%;
   padding: 13px 16px;
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
   font-family: inherit;
   border-radius: 12px;
   text-decoration: none;
@@ -1126,12 +1325,12 @@ button.action-btn {
   overflow-x: auto;
   padding: 12px 0 24px;
   display: flex;
-  justify-content: center;
 }
 
 .a3-spread-sheet {
   display: flex;
   gap: 16px;
+  margin: 0 auto;
   background-color: #d8ece8;
   padding: 16px;
   border-radius: 12px;
@@ -1239,3 +1438,151 @@ button.action-btn {
   white-space: pre-wrap;
   word-wrap: break-word;
   }
+
+  
+  /* ============================================================
+     8. 端末制限エラー画面（deviceError.jsp）
+     ============================================================ */
+  .device-error-wrapper {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  .device-error-card {
+    width: 100%;
+    max-width: 480px;
+    background-color: #ffffff;
+    padding: 36px 24px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(31, 78, 95, 0.08);
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  .device-error-icon {
+    font-size: 44px;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .device-error-title {
+    margin: 0 0 16px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #e53935;
+  }
+
+  .device-error-text {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #1f4e5f;
+    font-weight: 500;
+    text-align: left;
+    background-color: #f7fcfb;
+    padding: 16px;
+    border-radius: 10px;
+    border: 1.5px solid #c8ede6;
+  }
+  
+  /* ============================================================
+       9.TOP・完了画面のカード下部イラストエリア
+     ============================================================ */
+  /* TOP画面のイラスト */
+  .card-mascot-footer {
+    margin-top: auto; /* カードの一番下に自動配置 */
+    padding-top: 24px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+	overflow: hidden; /* 透明余白がボタンに被るのを防ぐ */
+  }
+
+  .card-mascot-img {
+    width: 260px;      /* 画像サイズ */
+    max-width: 100%;   /* カードからのはみ出しを防ぐ */
+    height: auto;      /* 縦横比を保ったまま自動調整 */
+    display: block;
+	margin-top: -90px;    /* 上の余白を削る */
+	 margin-bottom: -80px; /* 下の余白を削る */
+  }
+  
+  /* 完了画面のイラスト */
+  .complete-mascot-bottom {
+    width: 100%;
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .complete-mascot-img {
+   width: 260px;
+   max-width: 100%;
+   height: auto;
+   display: block;
+   margin-left: 49px;
+   margin-right: auto;
+  margin-top: -70px;
+   margin-bottom: -167px;
+   pointer-events: none;
+  }
+  
+  
+  
+  @media (max-width: 768px) {
+/* データ一覧画面・ソート・削除モーダル（list.jsp）*/
+    .list-card {
+      padding: 24px 16px;
+    }
+    .action-btn {
+      padding: 6px 12px;
+      font-size: 14px;
+    }
+	.search-box {
+	     max-width: 100%;
+	   }
+  
+/* 入力・編集画面（form.jsp） */
+    .form-split-grid,
+    .sheet-pair-row {
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+      .memo-label-narrow {
+        display: block;
+        margin-top: 4px;
+      }
+    
+	  /* --- 出力・プレビュー画面（preview.jsp） --- */
+	   .preview-control-card {
+	     padding: 18px 16px;
+	   }
+
+	   .preview-control-grid {
+	     flex-direction: column;
+	     gap: 16px;
+	   }
+
+	   .preview-checkbox-grid {
+	     grid-template-columns: repeat(2, 1fr); /* 狭い画面ではチェックボックスを3列→2列に */
+	   }
+
+	   .preview-buttons-area {
+	     width: 100%;
+	     flex-direction: row; /* ボタン3つを横並びに整列 */
+	     flex-wrap: wrap;
+	   }
+
+	   .preview-buttons-area .preview-btn {
+	     flex: 1;
+	     min-width: 130px;
+	   }
+	  
+  }
+

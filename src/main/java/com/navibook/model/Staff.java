@@ -1,6 +1,5 @@
 package com.navibook.model;
 
-
 public class Staff {
 	private int id;
 	private String staffNo;
@@ -11,12 +10,23 @@ public class Staff {
 		this.id = id;
 		this.staffNo = staffNo;
 		this.name = name;
-		this.pass = pass;		
+		this.pass = pass;
 	}
-	
-	public int getId() {return id;}
-	public String getStaffNo() {return staffNo;}
-	public String getName() {return name;}
-	public String getPass() {return pass;}
-	
+
+	public int getId() {
+		return id;
+	}
+
+	public String getStaffNo() {
+		return staffNo;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public String getPass() {
+		return pass;
+	}
+
 }

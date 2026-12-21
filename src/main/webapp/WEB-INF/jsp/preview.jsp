@@ -9,134 +9,277 @@
 			<link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css?v=7">
 		
 		
-			<style>
-			  @media print {
-				@page {
-				       margin: 5mm;
-				     }
+				<style>
+				  /* =========================================================
+				     画面プレビュー用：3段階密度クラス（style.css の標準値を基準に調整）
+				     ========================================================= */
+					 /* 1. ゆったり（density-spacious） */
+					 			  #a3SpreadSheet.density-spacious .a4-page {
+					 			    gap: 18px;
+					 			  }
+					 			  #a3SpreadSheet.density-spacious .sheet-sec-bar {
+					 			    margin-top: 14px;
+					 			  }
+					 			  #a3SpreadSheet.density-spacious .sheet-basic-table th,
+					 			  #a3SpreadSheet.density-spacious .sheet-basic-table td {
+					 			    padding: 9px 11px;
+					 			  }
+					 			  #a3SpreadSheet.density-spacious .sheet-dynamic-container {
+					 			    gap: 18px;
+					 			  }
+					 			  #a3SpreadSheet.density-spacious .sheet-item-title {
+					 			    font-size: 12px;
+					 			    padding: 7px 11px;
+					 			  }
+					 			  #a3SpreadSheet.density-spacious .sheet-item-body {
+					 			    font-size: 11.5px;
+					 			    line-height: 1.85;
+					 			    padding: 12px 11px;
+					 			  }
 
-			    html, body, .top-wrapper {
-			      width: 100% !important;
-			      height: auto !important;
-			      min-height: 0 !important;
-			      margin: 0 !important;
-			      padding: 0 !important;
-			      background: #ffffff !important;
-			    }
+				  /* 2. 標準（density-normal：style.css と同等の基準値） */
+				  #a3SpreadSheet.density-normal .a4-page {
+				    gap: 9px;
+				  }
+				  #a3SpreadSheet.density-normal .sheet-sec-bar {
+				    margin-top: 6px;
+				  }
+				  #a3SpreadSheet.density-normal .sheet-basic-table th,
+				  #a3SpreadSheet.density-normal .sheet-basic-table td {
+				    padding: 5px 9px;
+				  }
+				  #a3SpreadSheet.density-normal .sheet-dynamic-container {
+				    gap: 9px;
+				  }
+				  #a3SpreadSheet.density-normal .sheet-item-title {
+				    font-size: 11.5px;
+				    padding: 4px 9px;
+				  }
+				  #a3SpreadSheet.density-normal .sheet-item-body {
+				    font-size: 11px;
+				    line-height: 1.48;
+				    padding: 6px 9px;
+				  }
 
-			    .no-print {
-			      display: none !important;
-			    }
+				  /* 3. コンパクト（density-compact：品格を保ちつつ余白・行間を圧縮） */
+				  #a3SpreadSheet.density-compact .a4-page {
+				    gap: 5px;
+				  }
+				  #a3SpreadSheet.density-compact .sheet-sec-bar {
+				    margin-top: 3px;
+				  }
+				  #a3SpreadSheet.density-compact .sheet-basic-table th,
+				  #a3SpreadSheet.density-compact .sheet-basic-table td {
+				    padding: 3.5px 8px;
+				  }
+				  #a3SpreadSheet.density-compact .sheet-dynamic-container {
+				    gap: 5px;
+				  }
+				  #a3SpreadSheet.density-compact .sheet-item-title {
+				    font-size: 11px;
+				    padding: 3px 8px;
+				  }
+				  #a3SpreadSheet.density-compact .sheet-item-body {
+				    font-size: 10.5px;
+				    line-height: 1.34;
+				    padding: 4px 8px;
+				  }
 
-			    .preview-main,
-			    .preview-viewer-wrapper,
-			    .paper-scroll-container {
-			      display: block !important;
-			      width: 100% !important;
-			      padding: 0 !important;
-			      margin: 0 !important;
-			      overflow: visible !important;
-			    }
+				  /* 見開き時の左右ヘッダー高さを揃えて、上部の緑の線を一直線にする */
+				  			  #a3SpreadSheet .sheet-doc-header,
+				  			  #a3SpreadSheet .sheet-doc-header-sub {
+				  			    height: 30px;
+				  			    box-sizing: border-box;
+				  			  }
+				  
+				  
+				  /* =========================================================
+				     印刷用スタイル
+				     ========================================================= */
+				  @media print {
+				    @page {
+				      margin: 5mm;
+				    }
 
-			    /* A3横（420mm幅）に対して左右ぴったり半分ずつ並べる */
-			    #a3SpreadSheet {
-			      display: flex !important;
-			      flex-direction: row !important;
-			      justify-content: space-between !important;
-			      align-items: stretch !important;
-			      width: 408mm !important;
-			      height: 280mm !important;
-			      gap: 8mm !important;
-			      padding: 0 !important;
-			      margin: 0 !important;
-			      background: #ffffff !important;
-			      box-shadow: none !important;
-			      zoom: normal !important;
-			    }
+				    html, body, .top-wrapper {
+				      width: 100% !important;
+				      height: auto !important;
+				      min-height: 0 !important;
+				      margin: 0 !important;
+				      padding: 0 !important;
+				      background: #ffffff !important;
+				    }
 
-			    #a3SpreadSheet .a4-page {
-			      width: 200mm !important;
-			      height: 280mm !important;
-			      min-height: 0 !important;
-			      max-height: 280mm !important;
-			      padding: 10mm 11mm !important;
-			      border: 1px solid #bbbbbb !important;
-			      box-shadow: none !important;
-			      box-sizing: border-box !important;
-			      overflow: hidden !important;
-			    }
+				    .no-print {
+				      display: none !important;
+				    }
 
-				/* 1ページに収まっている時はA4縦1枚の中央にぴったりフィットさせる */
-				     #a3SpreadSheet.is-single-page {
-				       width: 190mm !important;
-				       height: 274mm !important;
-				       margin: 0 auto !important;
-				       justify-content: center !important;
-				     }
+				    .preview-main,
+				    .preview-viewer-wrapper,
+				    .paper-scroll-container {
+				      display: block !important;
+				      width: 100% !important;
+				      padding: 0 !important;
+				      margin: 0 !important;
+				      overflow: visible !important;
+				    }
 
-				     #a3SpreadSheet.is-single-page .a4-page {
-				       width: 190mm !important;
-				       height: 274mm !important;
-				       max-height: 274mm !important;
-				       margin: 0 auto !important;
-				     }
-					 
-					 /* 印刷時のみ文字サイズと行間を少し大きくして、紙面全体のバランスを最適化 */
-					       .sheet-doc-title {
-					         font-size: 18pt !important;
-					       }
+				    /* A3横（420mm幅）に対して左右ぴったり半分ずつ並べる */
+				    #a3SpreadSheet {
+				      display: flex !important;
+				      flex-direction: row !important;
+				      justify-content: space-between !important;
+				      align-items: stretch !important;
+				      width: 408mm !important;
+				      height: 280mm !important;
+				      gap: 8mm !important;
+				      padding: 0 !important;
+				      margin: 0 !important;
+				      background: #ffffff !important;
+				      box-shadow: none !important;
+				      zoom: normal !important;
+				    }
 
-					       .sheet-sec-bar {
-					         font-size: 12pt !important;
-					         margin-top: 4mm !important;
-					         margin-bottom: 2mm !important;
-					       }
+				    #a3SpreadSheet .a4-page {
+				      width: 200mm !important;
+				      height: 280mm !important;
+				      min-height: 0 !important;
+				      max-height: 280mm !important;
+				      padding: 10mm 11mm !important;
+				      border: 1px solid #bbbbbb !important;
+				      box-shadow: none !important;
+				      box-sizing: border-box !important;
+				      overflow: hidden !important;
+				    }
 
-					       .sheet-basic-table {
-					         font-size: 11pt !important;
-					       }
+				    /* 1ページに収まっている時はA4縦1枚の中央にぴったりフィットさせる */
+				    #a3SpreadSheet.is-single-page {
+				      width: 190mm !important;
+				      height: 274mm !important;
+				      margin: 0 auto !important;
+				      justify-content: center !important;
+				    }
 
-					       .sheet-basic-table th,
-					       .sheet-basic-table td {
-					         padding: 2.5mm 3.5mm !important;
-					       }
+				    #a3SpreadSheet.is-single-page .a4-page {
+				      width: 190mm !important;
+				      height: 274mm !important;
+				      max-height: 274mm !important;
+				      margin: 0 auto !important;
+				    }
 
-					       .sheet-user-name {
-					         font-size: 13pt !important;
-					       }
+				    /* 固定パーツの印刷サイズ */
+				    .sheet-doc-title {
+				      font-size: 18pt !important;
+				    }
 
-					       .sheet-dynamic-container {
-					         gap: 3.5mm !important;
-					       }
+				    .sheet-sec-bar {
+				      font-size: 12pt !important;
+				      margin-top: 4mm !important;
+				      margin-bottom: 2mm !important;
+				    }
 
-					       .sheet-item-title {
-					         font-size: 10.5pt !important;
-					         padding: 2mm 3.5mm !important;
-					       }
+				    .sheet-basic-table {
+				      font-size: 11pt !important;
+				    }
 
-					       .sheet-item-body {
-					         font-size: 10pt !important;
-					         line-height: 1.65 !important;
-					         padding: 2.5mm 3.5mm !important;
-					       }
-			  }
-			</style>
+				    .sheet-user-name {
+				      font-size: 13pt !important;
+				    }
 
-		
-		
+					/* --- 印刷用：1. ゆったり（density-spacious） --- */
+							    #a3SpreadSheet.density-spacious .a4-page {
+							      gap: 6.5mm !important;
+							    }
+							    #a3SpreadSheet.density-spacious .sheet-sec-bar {
+							      margin-top: 7mm !important;
+							      margin-bottom: 3mm !important;
+							    }
+							    #a3SpreadSheet.density-spacious .sheet-basic-table th,
+							    #a3SpreadSheet.density-spacious .sheet-basic-table td {
+							      padding: 4mm 4.5mm !important;
+							    }
+							    #a3SpreadSheet.density-spacious .sheet-dynamic-container {
+							      gap: 6.8mm !important;
+							    }
+							    #a3SpreadSheet.density-spacious .sheet-item-title {
+							      font-size: 11pt !important;
+							      padding: 3.2mm 4.5mm !important;
+							    }
+							    #a3SpreadSheet.density-spacious .sheet-item-body {
+							      font-size: 10.5pt !important;
+							      line-height: 1.95 !important;
+							      padding: 4.5mm 4.5mm !important;
+							    }
+
+				    /* --- 印刷用：2. 標準（density-normal：従来の印刷基準値を継承） --- */
+				    #a3SpreadSheet.density-normal .a4-page {
+				      gap: 3mm !important;
+				    }
+				    #a3SpreadSheet.density-normal .sheet-basic-table th,
+				    #a3SpreadSheet.density-normal .sheet-basic-table td {
+				      padding: 2.5mm 3.5mm !important;
+				    }
+				    #a3SpreadSheet.density-normal .sheet-dynamic-container {
+				      gap: 3.5mm !important;
+				    }
+				    #a3SpreadSheet.density-normal .sheet-item-title {
+				      font-size: 10.5pt !important;
+				      padding: 2mm 3.5mm !important;
+				    }
+				    #a3SpreadSheet.density-normal .sheet-item-body {
+				      font-size: 10pt !important;
+				      line-height: 1.62 !important;
+				      padding: 2.5mm 3.5mm !important;
+				    }
+
+				    /* --- 印刷用：3. コンパクト（density-compact：9.5pt維持＋行間・余白圧縮） --- */
+				    #a3SpreadSheet.density-compact .a4-page {
+				      gap: 1.8mm !important;
+				    }
+				    #a3SpreadSheet.density-compact .sheet-sec-bar {
+				      margin-top: 2.5mm !important;
+				      margin-bottom: 1mm !important;
+				    }
+				    #a3SpreadSheet.density-compact .sheet-basic-table th,
+				    #a3SpreadSheet.density-compact .sheet-basic-table td {
+				      padding: 1.8mm 3mm !important;
+				    }
+				    #a3SpreadSheet.density-compact .sheet-dynamic-container {
+				      gap: 2mm !important;
+				    }
+				    #a3SpreadSheet.density-compact .sheet-item-title {
+				      font-size: 10pt !important;
+				      padding: 1.4mm 3mm !important;
+				    }
+				    #a3SpreadSheet.density-compact .sheet-item-body {
+				      font-size: 9.5pt !important;
+				      line-height: 1.45 !important;
+				      padding: 1.7mm 3mm !important;
+				    }
+					/* 印刷時も左右ヘッダー高さを揃える */
+								    #a3SpreadSheet .sheet-doc-header,
+								    #a3SpreadSheet .sheet-doc-header-sub {
+								      height: 10mm !important;
+								      box-sizing: border-box !important;
+								    }
+								  }
+								</style>
+
 		</head>
 
 		<body>
 			<div class="top-wrapper">
-				<!-- 共通ヘッダー（印刷時は非表示） -->
-				<header class="top-header no-print">
-					<div class="top-logo">
-						<span class="logo-icon">📘</span>
-						<span class="logo-main">Navi Book</span>
-						<span class="logo-sub">ナビゲーションブック</span>
-					</div>
-					<a href="${pageContext.request.contextPath}/logout" class="logout-link">ログアウト</a>
-				</header>
+				<!-- 共通ヘッダー -->
+				    <header class="top-header header-preview no-print">
+				      <div class="header-inner">
+				        <div class="top-logo">
+				          <span class="logo-icon">📘</span>
+				          <span class="logo-main">Navi Book</span>
+				          <span class="logo-sub">ナビゲーションブック</span>
+				        </div>
+				        <a href="${pageContext.request.contextPath}/logout" class="logout-link">ログアウト</a>
+				      </div>
+				    </header>
 
 				<!-- メインコンテンツ -->
 				<main class="preview-main">
@@ -412,8 +555,12 @@
 					const selfUnderstandingBar = document.getElementById('selfUnderstandingBar');
 
 					const MAX_CHARS = 1000;
-					// 左ページに2〜3項目しっかり収まる高さ上限（A4縦比率に合わせて少し余裕を持たせています）
-					const PAGE_MAX_HEIGHT = 760;
+					const MAX_CONTENT_HEIGHT = 710; // A4縦1枚の枠内に綺麗に収まる中身の実測高さ上限(px)
+					const SPACIOUS_THRESHOLD = 640; // 1枚構成時に「ゆったり」へ切り替える余裕ライン(px)
+					const RIGHT_SPACIOUS_THRESHOLD = 460; // 2枚構成時に右ページの余白が広いと判定するライン(px)
+
+					// 将来的な手動切り替え対応用（'auto' | 'spacious' | 'normal' | 'compact'）
+					let manualDensityMode = 'auto';
 
 					// 「自己理解・配慮情報」グループに属する8項目のID
 					const selfSheetIds = [
@@ -427,6 +574,101 @@
 						'sec-staffComment'
 					];
 
+					// 密度クラスを適用するヘルパー関数
+					const applyDensityClass = (density) => {
+						spreadSheet.classList.remove('density-spacious', 'density-normal', 'density-compact');
+						spreadSheet.classList.add('density-' + density);
+					};
+
+					// 現在の密度状態で、左ページに収まるかを試行・実測する関数
+					const measureLeftPageFit = (density) => {
+						applyDensityClass(density);
+
+						// 見出し＋自己理解8項目を一旦左コンテナへ戻し、全自己理解項目を非表示にリセット
+						leftArea.appendChild(selfUnderstandingBar);
+						selfSheetIds.forEach(id => {
+							const el = document.getElementById(id);
+							if (el) {
+								leftArea.appendChild(el);
+								el.classList.add('is-hidden');
+							}
+						});
+
+						let overflowed = false;
+						let maxUsedHeight = 0;
+
+						// 特記事項など左ページ固定要素がある場合の基準高さ
+						const otherNotesEl = document.getElementById('sec-otherNotes');
+						if (otherNotesEl && !otherNotesEl.classList.contains('is-hidden')) {
+							maxUsedHeight = otherNotesEl.offsetTop + otherNotesEl.offsetHeight - leftPage.offsetTop;
+						} else if (!selfUnderstandingBar.classList.contains('is-hidden')) {
+							maxUsedHeight = selfUnderstandingBar.offsetTop + selfUnderstandingBar.offsetHeight - leftPage.offsetTop;
+						}
+
+						toggles.forEach(cb => {
+							const targetId = cb.dataset.target;
+							if (!cb.checked || !selfSheetIds.includes(targetId)) return;
+
+							const blockEl = document.getElementById(targetId);
+							if (!blockEl) return;
+
+							blockEl.classList.remove('is-hidden');
+							const usedHeight = blockEl.offsetTop + blockEl.offsetHeight - leftPage.offsetTop;
+
+							if (usedHeight > MAX_CONTENT_HEIGHT) {
+								overflowed = true;
+							}
+							if (usedHeight > maxUsedHeight) {
+								maxUsedHeight = usedHeight;
+							}
+						});
+
+						return {
+							fits: !overflowed,
+							usedHeight: maxUsedHeight
+						};
+					};
+
+					// 2枚構成時に左右へ項目を振り分ける関数
+					const distributeTwoPages = (density) => {
+						applyDensityClass(density);
+
+						leftArea.appendChild(selfUnderstandingBar);
+						selfSheetIds.forEach(id => {
+							const el = document.getElementById(id);
+							if (el) {
+								leftArea.appendChild(el);
+								el.classList.add('is-hidden');
+							}
+						});
+
+						let needSecondPage = false;
+						let leftSelfItemCount = 0;
+
+						toggles.forEach(cb => {
+							const targetId = cb.dataset.target;
+							if (!cb.checked || !selfSheetIds.includes(targetId)) return;
+
+							const blockEl = document.getElementById(targetId);
+							if (!blockEl) return;
+
+							blockEl.classList.remove('is-hidden');
+							const usedHeight = blockEl.offsetTop + blockEl.offsetHeight - leftPage.offsetTop;
+
+							if (needSecondPage || usedHeight > MAX_CONTENT_HEIGHT) {
+								needSecondPage = true;
+								if (leftSelfItemCount === 0 && rightArea.firstChild !== selfUnderstandingBar) {
+									rightArea.insertBefore(selfUnderstandingBar, rightArea.firstChild);
+								}
+								rightArea.appendChild(blockEl);
+							} else {
+								leftSelfItemCount++;
+							}
+						});
+
+						return needSecondPage;
+					};
+
 					const updatePreviewAndCount = () => {
 						let totalChars = 0;
 						let hasSelfSheetItem = false;
@@ -439,24 +681,18 @@
 							}
 						});
 
-						// 2. 「自己理解・配慮情報」の見出し帯の表示切替（特記事項のみ・未選択時は非表示）
+						// 2. 「自己理解・配慮情報」の見出し帯の表示切替
 						if (hasSelfSheetItem) {
 							selfUnderstandingBar.classList.remove('is-hidden');
 						} else {
 							selfUnderstandingBar.classList.add('is-hidden');
 						}
 
-						// 3. 全項目の表示切替と文字数カウント（見出し＋自己理解8項目を一旦左コンテナへ戻す）
-						leftArea.appendChild(selfUnderstandingBar);
-
+						// 3. 全項目の表示状態（特記事項含む）の反映と文字数カウント
 						toggles.forEach(cb => {
 							const targetId = cb.dataset.target;
 							const blockEl = document.getElementById(targetId);
 							if (!blockEl) return;
-
-							if (selfSheetIds.includes(targetId)) {
-								leftArea.appendChild(blockEl);
-							}
 
 							if (cb.checked) {
 								blockEl.classList.remove('is-hidden');
@@ -469,43 +705,52 @@
 							}
 						});
 
-						// 4. 左ページの「中身の実測高さ」を測りながら、収まりきらない項目だけを右ページへ送る
-						const MAX_CONTENT_HEIGHT = 710; // A4縦1枚の枠内に綺麗に収まる中身の実測高さ上限(px)
+						// 4. 4ステップの自動最適化判定（手動モード時はその密度を優先）
 						let needSecondPage = false;
-						let leftSelfItemCount = 0;
 
-						// 一旦すべての自己理解項目を非表示にしてから、1つずつ順番に左ページに入れて高さを測る
-						selfSheetIds.forEach(id => {
-						  const el = document.getElementById(id);
-						  if (el) el.classList.add('is-hidden');
-						});
+						if (manualDensityMode !== 'auto') {
+							needSecondPage = distributeTwoPages(manualDensityMode);
+						} else {
+							// 【ステップ1】標準（density-normal）で1枚に収まるか測る
+							const normalResult = measureLeftPageFit('normal');
 
-						toggles.forEach(cb => {
-						  const targetId = cb.dataset.target;
-						  if (!cb.checked || !selfSheetIds.includes(targetId)) return;
+							if (normalResult.fits) {
+								// 【ステップ2】1枚に収まり、十分に余白がある場合は「ゆったり」を試す
+								if (normalResult.usedHeight <= SPACIOUS_THRESHOLD) {
+									const spaciousResult = measureLeftPageFit('spacious');
+									if (!spaciousResult.fits) {
+										// ゆったりにすると溢れる場合は標準へ戻す
+										measureLeftPageFit('normal');
+									}
+								}
+								needSecondPage = false;
+							} else {
+								// 【ステップ3】標準で少しオーバーする場合は「コンパクト」で1枚フィットを試す
+								const compactResult = measureLeftPageFit('compact');
 
-						  const blockEl = document.getElementById(targetId);
-						  if (!blockEl) return;
+								if (compactResult.fits) {
+									needSecondPage = false;
+								} else {
+									// 【ステップ4】コンパクトでも1枚に収まらない場合は2枚構成へ移行（まず標準で振り分け）
+									needSecondPage = distributeTwoPages('normal');
 
-						  // 仮に左ページに表示してみる
-						  blockEl.classList.remove('is-hidden');
+									// 右ページを表示状態にして実測高さをチェック
+									rightPage.classList.remove('is-hidden');
+									const lastRightChild = rightArea.lastElementChild;
+									const rightUsedHeight = lastRightChild
+										? (lastRightChild.offsetTop + lastRightChild.offsetHeight - rightPage.offsetTop)
+										: 0;
 
-						  // 今表示したばかりの blockEl 自身の底辺位置で高さを測る（非表示要素の影響を受けない）
-						  const usedHeight = blockEl.offsetTop + blockEl.offsetHeight - leftPage.offsetTop;
-
-
-						  if (needSecondPage || usedHeight > MAX_CONTENT_HEIGHT) {
-						    needSecondPage = true;
-						    // 左ページに1つも自己理解項目が入らなかった場合のみ、最初の1回だけ見出しも右へ移動
-						    if (leftSelfItemCount === 0 && rightArea.firstChild !== selfUnderstandingBar) {
-						      rightArea.insertBefore(selfUnderstandingBar, rightArea.firstChild);
-						    }
-						    rightArea.appendChild(blockEl);
-						  } else {
-						    leftSelfItemCount++;
-						  }
-						});
-
+									if (rightUsedHeight > MAX_CONTENT_HEIGHT) {
+										// 右ページもあふれる場合のみコンパクトへ調整
+										needSecondPage = distributeTwoPages('compact');
+									} else if (rightUsedHeight > 0 && rightUsedHeight <= RIGHT_SPACIOUS_THRESHOLD) {
+										// 右ページの項目が少なく余白が広い場合はゆったりへ調整
+										needSecondPage = distributeTwoPages('spacious');
+									}
+								}
+							}
+						}
 
 						// 5. 右ページの表示切替
 						if (needSecondPage) {
@@ -534,6 +779,7 @@
 						cb.addEventListener('change', updatePreviewAndCount);
 					});
 					updatePreviewAndCount();
+					
 
 					// ===== ズーム（拡大・縮小）機能 =====
 					const zoomLevelText = document.getElementById('zoomLevelText');

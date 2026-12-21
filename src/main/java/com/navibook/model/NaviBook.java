@@ -23,8 +23,7 @@ public class NaviBook {
 	private String staffMemo;
 	private Timestamp updatedAt;
 
-	
-	public NaviBook() {	
+	public NaviBook() {
 	}
 
 	public int getId() {

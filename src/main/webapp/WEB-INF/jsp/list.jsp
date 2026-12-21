@@ -6,32 +6,50 @@
 <head>
   <meta charset="UTF-8">
   <title>ナビゲーションブック-データ一覧</title>
-  <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css?v=2">
+  <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css?v=3">
 </head>
 <body>
   <div class="top-wrapper">
-    <!-- 共通ヘッダー -->
-    <header class="top-header">
-      <div class="top-logo">
-        <span class="logo-icon">📘</span>
-        <span class="logo-main">Navi Book</span>
-        <span class="logo-sub">ナビゲーションブック</span>
-      </div>
-      <a href="${pageContext.request.contextPath}/logout" class="logout-link">ログアウト</a>
-    </header>
+	<!-- 共通ヘッダー -->
+	    <header class="top-header header-list">
+	      <div class="header-inner">
+	        <div class="top-logo">
+	          <span class="logo-icon">📘</span>
+	          <span class="logo-main">Navi Book</span>
+	          <span class="logo-sub">ナビゲーションブック</span>
+	        </div>
+	        <a href="${pageContext.request.contextPath}/logout" class="logout-link">ログアウト</a>
+	      </div>
+	    </header>
 
     <!-- メインコンテンツ -->
     <main class="list-main">
       <div class="list-card">
         <h1 class="list-title">データ一覧</h1>
-
+		<!-- 検索バー（テーブル右端に揃えて配置） -->
+		       <div class="search-bar-wrapper">
+		         <div class="search-box">
+		           <span class="search-icon" aria-hidden="true">🔍</span>
+		           <input type="text"
+		                  id="tableSearchInput"
+		                  class="search-input"
+		                  placeholder="No. または 氏名で検索"
+		                  aria-label="No. または 氏名で検索">
+		           <button type="button"
+		                   id="tableSearchClearBtn"
+		                   class="search-clear-btn"
+		                   title="検索をクリア"
+		                   aria-label="検索をクリア">✖</button>
+		         </div>
+		       </div>
+		<div class="table-scroll-wrapper">
         <table class="data-table" id="naviBookTable">
           <thead>
             <tr>
-              <th class="sortable-th" data-col="0">No. <span class="sort-icon">⇅</span></th>
+              <th class="sortable-th" data-col="0">No. <span class="sort-icon">▲</span></th>
               <th>氏名</th>
               <th>操作</th>
-              <th class="sortable-th" data-col="3">最終更新日時 <span class="sort-icon">⇅</span></th>
+              <th class="sortable-th" data-col="3">最終更新日時 <span class="sort-icon">△▽</span></th>
             </tr>
           </thead>
           <tbody>
@@ -57,14 +75,20 @@
               </tr>
             </c:forEach>
 
-            <%-- データが0件だった場合の表示 --%>
-            <c:if test="${empty naviBookList}">
-              <tr class="empty-row">
-                <td colspan="4" class="empty-msg">登録されているデータがありません。</td>
-              </tr>
-            </c:if>
-          </tbody>
-        </table>
+			<%-- DBのデータ自体が0件だった場合の表示 --%>
+			           <c:if test="${empty naviBookList}">
+			             <tr class="empty-row" id="dbEmptyRow">
+			               <td colspan="4" class="empty-msg">登録されているデータがありません。</td>
+			             </tr>
+			           </c:if>
+
+			           <%-- 検索結果が0件だった場合の表示 --%>
+			           <tr id="noSearchResultRow" class="empty-row" style="display: none;">
+			             <td colspan="4" class="empty-msg">☔ 該当するデータが見つかりませんでした。</td>
+			           </tr>
+			         </tbody>
+			       </table>
+			       </div>
 
         <!-- TOPへ戻るボタン -->
         <div class="list-footer">
@@ -92,29 +116,27 @@
     </div>
   </div>
 
-  <!-- モーダル制御 & ソート処理用 JavaScript -->
+  <!-- モーダル制御 & ソート処理 & リアルタイム検索用 JavaScript -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-		// ===== 1. 削除モーダル処理 =====
-		const modal = document.getElementById('deleteModal');
-		const modalTargetUser = document.getElementById('modalTargetUser');
-		const modalDeleteId = document.getElementById('modalDeleteId');
-		const modalCancelBtn = document.getElementById('modalCancelBtn');
+      // ===== 1. 削除モーダル処理 =====
+      const modal = document.getElementById('deleteModal');
+      const modalTargetUser = document.getElementById('modalTargetUser');
+      const modalDeleteId = document.getElementById('modalDeleteId');
+      const modalCancelBtn = document.getElementById('modalCancelBtn');
 
-		// 各行の削除ボタンクリック時
-		document.querySelectorAll('.js-delete-btn').forEach(btn => {
-		  btn.addEventListener('click', () => {
-		    const id = btn.dataset.id;
-		    const userNumber = btn.dataset.number;
-		    const userName = btn.dataset.name;
+      document.querySelectorAll('.js-delete-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.id;
+          const userNumber = btn.dataset.number;
+          const userName = btn.dataset.name;
 
-		    modalTargetUser.textContent = userNumber + ' ' + userName;
-		    modalDeleteId.value = id;
-		    modal.classList.add('is-open');
-		  });
-		});
+          modalTargetUser.textContent = userNumber + ' ' + userName;
+          modalDeleteId.value = id;
+          modal.classList.add('is-open');
+        });
+      });
 
-      // Cancelボタンまたは背景クリックで閉じる
       modalCancelBtn.addEventListener('click', () => {
         modal.classList.remove('is-open');
       });
@@ -129,17 +151,18 @@
       const table = document.getElementById('naviBookTable');
       const tbody = table.querySelector('tbody');
       const sortableHeaders = table.querySelectorAll('.sortable-th');
-      let currentSortCol = null;
+      const noSearchResultRow = document.getElementById('noSearchResultRow');
+      const dbEmptyRow = document.getElementById('dbEmptyRow');
+      let currentSortCol = 0;
       let isAsc = true;
 
       sortableHeaders.forEach(th => {
         th.addEventListener('click', () => {
           const colIndex = parseInt(th.dataset.col, 10);
-          // empty-row（データ0件メッセージ）だけのときはソートしない
+          // empty-row（0件メッセージ行）を除いた全データ行を取得（非表示行も含めて並び替える）
           const rows = Array.from(tbody.querySelectorAll('tr:not(.empty-row)'));
           if (rows.length === 0) return;
 
-          // 同じ列をクリックしたら昇順・降順を反転、別の列なら昇順スタート
           if (currentSortCol === colIndex) {
             isAsc = !isAsc;
           } else {
@@ -147,35 +170,98 @@
             isAsc = true;
           }
 
-          // ヘッダーのアイコン表示を更新
           sortableHeaders.forEach(h => {
-            h.querySelector('.sort-icon').textContent = '⇅';
+            h.querySelector('.sort-icon').textContent = '△▽';
             h.classList.remove('is-sorted');
           });
           th.querySelector('.sort-icon').textContent = isAsc ? '▲' : '▼';
           th.classList.add('is-sorted');
 
-          // 行の並び替え
           rows.sort((rowA, rowB) => {
             const textA = rowA.cells[colIndex].textContent.trim();
             const textB = rowB.cells[colIndex].textContent.trim();
 
             if (colIndex === 0) {
-              // No.（利用者番号）は数値比較を優先（文字混在でも自然順で比較）
               return isAsc
                 ? textA.localeCompare(textB, 'ja', { numeric: true })
                 : textB.localeCompare(textA, 'ja', { numeric: true });
             } else {
-              // 最終更新日時（yyyy/MM/dd HH:mm）は文字列比較で正確に時系列ソート可能
               return isAsc
                 ? textA.localeCompare(textB)
                 : textB.localeCompare(textA);
             }
           });
 
-          // 並び替えた行を再配置
+          // 並び替えた行を再配置し、0件メッセージ行は常に末尾に維持する
           rows.forEach(row => tbody.appendChild(row));
+          if (noSearchResultRow) {
+            tbody.appendChild(noSearchResultRow);
+          }
         });
+      });
+
+      // ===== 3. リアルタイム検索（絞り込み）処理 =====
+      const searchInput = document.getElementById('tableSearchInput');
+      const clearBtn = document.getElementById('tableSearchClearBtn');
+
+      // 文字列の正規化（全角英数字→半角、大文字→小文字、全角・半角スペース除去）
+      const normalizeText = (str) => {
+        return str
+          .replace(/[！-～]/g, (s) => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
+          .replace(/[\s\u3000]+/g, '')
+          .toLowerCase();
+      };
+
+      const filterTable = () => {
+        const rawQuery = searchInput.value;
+        const normalizedQuery = normalizeText(rawQuery);
+
+        // クリアボタンの活性見た目切り替え
+        if (rawQuery.length > 0) {
+          clearBtn.classList.add('is-active');
+        } else {
+          clearBtn.classList.remove('is-active');
+        }
+
+        // DB登録データ自体が0件の場合は何もしない
+        if (dbEmptyRow) return;
+
+        const dataRows = Array.from(tbody.querySelectorAll('tr:not(.empty-row)'));
+        let visibleCount = 0;
+
+        dataRows.forEach(row => {
+          const userNumber = normalizeText(row.cells[0].textContent);
+          const userName = normalizeText(row.cells[1].textContent);
+
+          // 検索ワードが空、または No. か 氏名 に部分一致すれば表示
+          const isMatch = normalizedQuery === '' ||
+                          userNumber.includes(normalizedQuery) ||
+                          userName.includes(normalizedQuery);
+
+          if (isMatch) {
+            row.style.display = '';
+            visibleCount++;
+          } else {
+            row.style.display = 'none';
+          }
+        });
+
+        // 検索結果が0件なら「該当するデータが見つかりませんでした。」を表示
+        if (visibleCount === 0 && normalizedQuery !== '') {
+          noSearchResultRow.style.display = '';
+        } else {
+          noSearchResultRow.style.display = 'none';
+        }
+      };
+
+      // 入力イベント（リアルタイム検索）
+      searchInput.addEventListener('input', filterTable);
+
+      // クリアボタン（✖）クリック時
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        filterTable();
+        searchInput.focus();
       });
     });
   </script>

@@ -21,11 +21,47 @@
 
 | カテゴリ | 技術・ツール |
 | :--- | :--- |
-| **言語** | Java 25 / HTML5 / CSS3 / JavaScript (Vanilla JS) |
+| **言語** | Java 25 / HTML (Living Standard) / CSS3 / JavaScript (Vanilla JS) |
 | **フレームワーク・API** | Jakarta EE 10 (Servlet / JSP / JSTL) / JDBC |
 | **サーバー** | Apache Tomcat 11 |
 | **データベース** | MariaDB (XAMPP) |
 | **開発環境** | Eclipse (Pleiades) / Visual Studio Code / Git・GitHub |
+
+---
+
+## 🎥 デモ動画（主な機能の動作イメージ）
+
+### 1. 出力プレビュー・A4／A3自動レイアウト切り替え
+応募先に合わせて開示項目を選択し、文字数に応じてA4縦1枚・A3横見開きへ自動最適化される様子です。
+
+
+https://github.com/user-attachments/assets/ab00e557-bd0e-481b-ac55-ee7d75c0da9c
+
+
+
+### 2. 7:3の2カラム入力・リアルタイム文章校正チェック
+左のシートと右の支援員メモの並列入力、および誤字・助詞重複のリアルタイム検知機能です。
+
+
+https://github.com/user-attachments/assets/d36ab78e-08ee-4a08-b4ea-e64ee71da5fe
+
+
+
+### 3. データ一覧のリアルタイム絞り込み検索・自然順ソート
+全角・半角やスペースを吸収する即時検索と、No.の数値順・更新日時ソートの動作です。
+
+
+https://github.com/user-attachments/assets/68640e63-8572-4b58-b239-8d9cd0d7e60f
+
+
+
+### 4. アクセス制御（端末制限）とカスタムエラー画面
+個人情報保護のためのスマートフォン遮断フィルター（403）および専用エラー画面（404）です。
+
+
+https://github.com/user-attachments/assets/0003a70d-3d44-40e8-a5e8-306c3c0fff27
+
+
 
 ---
 
